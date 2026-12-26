@@ -1,4 +1,4 @@
-import { readdir, stat } from "node:fs/promises";
+import { readdir, stat, readFile } from "node:fs/promises";
 import { gzip } from "node:zlib";
 import { promisify } from "node:util";
 import { join } from "node:path";
@@ -32,10 +32,8 @@ async function main() {
   const assets = files.filter((file) => /\.(?:js|css)$/u.test(file));
   let total = 0;
   for (const file of assets) {
-    const source = await stat(file).then(async () => {
-      const { readFile } = await import("node:fs/promises");
-      return readFile(file);
-    });
+    await stat(file);
+    const source = await readFile(file);
     total += (await gzipAsync(source)).byteLength;
   }
 
