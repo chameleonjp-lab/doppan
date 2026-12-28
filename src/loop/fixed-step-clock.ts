@@ -170,6 +170,9 @@ export class FixedStepClock {
 
   private pruneDropWindow(): void {
     const minimumTime = this.visibleElapsedMsValue - DROP_WINDOW_MS;
+    if (this.dropTimesMs.length === 0) {
+      return;
+    }
     this.dropTimesMs = this.dropTimesMs.filter((time) => time >= minimumTime);
   }
 }
